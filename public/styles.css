@@ -1,0 +1,280 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body {
+    background-color: #f4f1e1;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Setup Screen */
+#setup-screen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.setup-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 2rem;
+}
+
+.setup-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.color-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.color-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s;
+}
+
+.color-swatch:hover {
+    transform: scale(1.1);
+}
+
+.color-swatch.selected {
+    border-color: #333;
+    transform: scale(1.1);
+}
+
+.color-swatch.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+button {
+    background-color: #d35400;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #e67e22;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.error {
+    color: red;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+/* Game Screen */
+#game-screen {
+    flex-direction: row;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.left-panel {
+    flex: 2;
+    overflow: auto;
+    background: #e9e5d3;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px;
+}
+
+.board-container {
+    position: relative;
+    /* We'll scale it using CSS or JS to fit, but let's just let it be native or max-width */
+    max-width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+#board-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+#caps-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* The exact shape of a cap paw */
+.player-cap {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50% 50% 10% 10%; /* cap shape */
+    transform: translate(-50%, -50%);
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.4);
+    transition: all 0.5s ease-in-out;
+    z-index: 10;
+}
+
+.player-cap.current-turn {
+    z-index: 20;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translate(-50%, -50%) translateY(0); }
+    to { transform: translate(-50%, -50%) translateY(-10px); }
+}
+
+.right-panel {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #ccc;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.05);
+}
+
+.game-info {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#player-list {
+    list-style: none;
+    margin-bottom: 20px;
+    max-height: 30%;
+    overflow-y: auto;
+}
+
+#player-list li {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+#player-list li.active {
+    background-color: #fff3e0;
+    font-weight: bold;
+    border-left: 4px solid #d35400;
+}
+
+.player-color-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    margin-right: 10px;
+    display: inline-block;
+}
+
+.controls {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+}
+
+#dice-result {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #d35400;
+    min-height: 40px;
+}
+
+.logs {
+    flex: 1;
+    overflow-y: auto;
+    background: #fdfdfd;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+#log-list {
+    list-style: none;
+}
+
+#log-list li {
+    padding: 4px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 0.9rem;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: #d35400;
+}
+
+@media (max-width: 768px) {
+    #game-screen {
+        flex-direction: column;
+    }
+    .left-panel {
+        flex: 1;
+    }
+    .right-panel {
+        flex: 1;
+    }
+}
