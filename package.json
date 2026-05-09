@@ -1,0 +1,17 @@
+{
+  "name": "paramapadha-sopana-patam",
+  "version": "1.0.0",
+  "description": "Paramapadha Sopana Patam Multiplayer Game",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240208.0",
+    "@playwright/test": "^1.41.2",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.28.1"
+  }
+}
